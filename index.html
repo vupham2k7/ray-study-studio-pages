@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ray Study Studio</title>
+    <meta
+      name="description"
+      content="Local-first study studio for Windows built with Rust and Tauri v2 by Pham Anh Vu (Ray). Private beta, invite-only showcase."
+    />
+    <meta name="theme-color" content="#141415" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="var(--action-primary)" />
+            <path d="M7.5 16.5V7.5H12.5C14.15 7.5 15.25 8.4 15.25 9.9C15.25 11.1 14.5 11.95 13.25 12.2L15.75 16.5H13.6L11.35 12.45H9.4V16.5H7.5ZM9.4 10.85H12.2C12.95 10.85 13.35 10.45 13.35 9.9C13.35 9.3 12.95 8.95 12.2 8.95H9.4V10.85Z" fill="#ffffff" />
+          </svg>
+          <span>Ray Study Studio</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#features">Overview</a>
+          <a href="#guide">Guide</a>
+          <a href="#story">Story</a>
+          <a href="https://github.com/vupham2k7/ray-study-studio-pages" target="_blank" rel="noreferrer">GitHub</a>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle theme">
+            <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-inner">
+          <h1 class="hero-title">Local-first study studio for Windows</h1>
+          <p class="hero-sub">
+            Read Markdown lessons, drill spaced-repetition flashcards, and run local Python or SQL inside a 5.5 MB Rust desktop app.
+          </p>
+          <div class="hero-actions">
+            <button id="open-waitlist-btn" class="btn btn-primary" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <polyline points="3 7 12 13 21 7" />
+              </svg>
+              <span>Request Invite</span>
+            </button>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/vupham2k7/ray-study-studio-pages"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <span>Star on GitHub</span>
+            </a>
+          </div>
+          <p class="meta-line">
+            Private beta, invite-only access for Windows 10 / 11 (x64), v3.8.5
+          </p>
+        </div>
+      </section>
+
+      <section class="showcase" aria-label="Application screenshots">
+        <div class="container">
+          <div class="showcase-tabs" role="tablist" aria-label="Screenshot views">
+            <button
+              class="tab-btn active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-src="assets/screen-home-dark.png"
+              data-alt="Ray Study Studio home workspace in dark mode"
+              data-caption="Home workspace in dark mode with lessons, due flashcards, tasks, and recent documents."
+            >
+              Home (Dark)
+            </button>
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-src="assets/screen-home-light.png"
+              data-alt="Ray Study Studio home workspace in light mode"
+              data-caption="Home workspace in light mode with crisp graphite surfaces and a single blue accent."
+            >
+              Home (Light)
+            </button>
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-src="assets/screen-courses-dark.png"
+              data-alt="Ray Study Studio courses grid in dark mode"
+              data-caption="Courses view organizing local lesson folders by category, topic, and weekly edition."
+            >
+              Courses
+            </button>
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-src="assets/screen-reader-dark.png"
+              data-alt="Ray Study Studio lesson reader showing KaTeX math and cover art"
+              data-caption="Distraction-free lesson reader with KaTeX math, focus tools, quizzes, and flashcards."
+            >
+              Lesson Reader
+            </button>
+          </div>
+
+          <figure class="showcase-frame">
+            <div class="showcase-viewport">
+              <img
+                id="showcase-img"
+                src="assets/screen-home-dark.png"
+                alt="Ray Study Studio home workspace in dark mode"
+                width="2880"
+                height="1800"
+              />
+            </div>
+            <figcaption id="showcase-caption" class="showcase-caption">
+              Home workspace in dark mode with lessons, due flashcards, tasks, and recent documents.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <h2 class="section-title">What it does</h2>
+          <div class="grid-4">
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+              </div>
+              <h3 class="card-title">Local Markdown & Courses</h3>
+              <p class="card-desc">
+                Open local folders as courses or workspaces. Files stay plain Markdown, JSON, and media on disk with zero cloud lock-in.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="M8 10h8M8 14h5" />
+                </svg>
+              </div>
+              <h3 class="card-title">Flashcards & Quizzes</h3>
+              <p class="card-desc">
+                Cross-chapter spaced repetition, keyboard-driven review, and interactive lesson quizzes stored alongside your notes.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </div>
+              <h3 class="card-title">Python & SQL Runners</h3>
+              <p class="card-desc">
+                Execute SQLite queries and Python snippets directly inside lessons, with bundled KaTeX math and Mermaid diagrams.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <rect x="9" y="9" width="6" height="6" />
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+                </svg>
+              </div>
+              <h3 class="card-title">Rust & Tauri v2</h3>
+              <p class="card-desc">
+                Ships as a single 5.5 MB Windows installer using native WebView2. No background servers or Electron overhead.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="guide" class="section">
+        <div class="container guide-layout">
+          <div>
+            <h2 class="section-title">How it works</h2>
+            <ol class="steps-list">
+              <li class="step-item">
+                <span class="step-num">1</span>
+                <div>
+                  <h3 class="step-title">Accept your invite & install</h3>
+                  <p class="step-desc">Once approved on the waitlist, install the signed Windows NSIS package for your current user.</p>
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">2</span>
+                <div>
+                  <h3 class="step-title">Mount a local folder</h3>
+                  <p class="step-desc">Create a workspace or point Courses at any folder containing Markdown notes, PDFs, or sample lessons.</p>
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">3</span>
+                <div>
+                  <h3 class="step-title">Study, highlight, and test</h3>
+                  <p class="step-desc">Use focus mode, split view, embedded mini-apps, and lesson quizzes with progress saved locally.</p>
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">4</span>
+                <div>
+                  <h3 class="step-title">Review due cards daily</h3>
+                  <p class="step-desc">Open SRS Review to drill flashcards across every topic with keyboard ratings from 1 to 4.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="shortcuts-card">
+            <h3 class="card-title">Keyboard shortcuts</h3>
+            <table class="shortcuts-table">
+              <tbody>
+                <tr>
+                  <td>Global search</td>
+                  <td><kbd>Ctrl K</kbd></td>
+                </tr>
+                <tr>
+                  <td>Flip flashcard</td>
+                  <td><kbd>Space</kbd></td>
+                </tr>
+                <tr>
+                  <td>Rate card (Again to Easy)</td>
+                  <td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></td>
+                </tr>
+                <tr>
+                  <td>Previous / next card or quiz</td>
+                  <td><kbd>Left</kbd> <kbd>Right</kbd></td>
+                </tr>
+                <tr>
+                  <td>Check answer or advance</td>
+                  <td><kbd>Enter</kbd></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="story" class="section">
+        <div class="container">
+          <div class="story-panel">
+            <div class="story-copy">
+              <h2 class="section-title">Built by Pham Anh Vu (Ray)</h2>
+              <p class="card-desc">
+                Existing study setups split attention across heavy Electron note apps, browser tabs, separate Anki decks, and local terminals. I built Ray Study Studio from scratch to keep Markdown lessons, KaTeX math, spaced repetition, and local Python or SQL execution inside one fast, offline-first Windows desktop app.
+              </p>
+              <p class="card-desc">
+                The source repository is currently private while the app is tested in an invite-only beta. Star this showcase or request an invite if you want early access or want to share feedback on the design.
+              </p>
+              <div class="story-actions">
+                <a class="btn btn-primary" href="https://github.com/vupham2k7" target="_blank" rel="noreferrer">
+                  GitHub (@vupham2k7)
+                </a>
+                <button id="story-waitlist-btn" class="btn btn-secondary" type="button">
+                  Request Invite
+                </button>
+              </div>
+            </div>
+
+            <div class="stack-card">
+              <h3 class="card-title">Architecture & stack</h3>
+              <table class="shortcuts-table stack-table">
+                <tbody>
+                  <tr>
+                    <td>Core</td>
+                    <td>Rust + Tauri v2 (5.5 MB installer)</td>
+                  </tr>
+                  <tr>
+                    <td>Frontend</td>
+                    <td>React 18 + TypeScript + Vite</td>
+                  </tr>
+                  <tr>
+                    <td>Rendering</td>
+                    <td>Custom Markdown blocks, KaTeX, Mermaid</td>
+                  </tr>
+                  <tr>
+                    <td>Storage & runners</td>
+                    <td>Local filesystem, SQLite, Python</td>
+                  </tr>
+                  <tr>
+                    <td>Platform</td>
+                    <td>Windows 10 / 11, native Mica & WebView2</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Ray Study Studio, built by Pham Anh Vu (Ray)</span>
+        <div class="footer-links">
+          <a href="https://github.com/vupham2k7/ray-study-studio-pages" target="_blank" rel="noreferrer">Showcase Repo</a>
+          <a href="https://github.com/vupham2k7/ray-study-studio-pages/issues" target="_blank" rel="noreferrer">Waitlist Issues</a>
+          <a href="https://github.com/vupham2k7" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="waitlist-dialog" class="waitlist-dialog" aria-labelledby="waitlist-title">
+      <form id="waitlist-form" class="dialog-body" method="dialog">
+        <div class="dialog-head">
+          <h2 id="waitlist-title" class="dialog-title">Request invite</h2>
+          <button id="close-waitlist-btn" class="icon-btn" type="button" aria-label="Close dialog">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <p class="dialog-desc">
+          Ray Study Studio is currently invite-only. Submitting opens a pre-filled waitlist request on GitHub Issues.
+        </p>
+
+        <div class="field">
+          <label for="wl-handle">Name or GitHub handle</label>
+          <input id="wl-handle" name="handle" type="text" placeholder="@username" autocomplete="off" required />
+        </div>
+
+        <div class="field">
+          <label for="wl-note">What will you study with it?</label>
+          <textarea id="wl-note" name="note" rows="3" placeholder="Optional note…" autocomplete="off"></textarea>
+        </div>
+
+        <div class="dialog-actions">
+          <button id="copy-waitlist-btn" class="btn btn-secondary" type="button">Copy Request</button>
+          <button id="submit-waitlist-btn" class="btn btn-primary" type="submit">Open on GitHub</button>
+        </div>
+        <p id="waitlist-status" class="dialog-status" aria-live="polite"></p>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
