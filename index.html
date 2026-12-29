@@ -8,13 +8,13 @@
       name="description"
       content="Local-first study studio for Windows built with Rust and Tauri v2 by Pham Anh Vu (Ray). Private beta, invite-only showcase."
     />
-    <meta name="theme-color" content="#111110" id="meta-theme-color" />
+    <meta name="theme-color" content="#121110" id="meta-theme-color" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="manifest" href="site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -33,12 +33,14 @@
         document.documentElement.setAttribute("data-theme", theme);
         document.documentElement.style.colorScheme = theme;
         var meta = document.getElementById("meta-theme-color");
-        if (meta) meta.setAttribute("content", theme === "light" ? "#FAF8F4" : "#111110");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f8f5ef" : "#121110");
       })();
     </script>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="#top">
@@ -62,8 +64,31 @@
             Light
           </button>
           <button id="header-waitlist-btn" class="btn btn-primary btn-sm" type="button">Request invite</button>
+          <button
+            id="menu-toggle"
+            class="btn btn-secondary btn-sm menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
         </div>
       </div>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+        <div class="container mobile-nav-inner">
+          <a href="#features">Overview</a>
+          <a href="#guide">Guide</a>
+          <a href="#story">Story</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://github.com/vupham2k7/ray-study-studio-pages" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </nav>
     </header>
 
     <main id="top" class="rss-main">
@@ -77,14 +102,14 @@
             </p>
             <div class="hero-actions">
               <button id="open-waitlist-btn" class="btn btn-primary" type="button">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="5" width="18" height="14" rx="2" />
                   <polyline points="3 7 12 13 21 7" />
                 </svg>
                 <span>Request invite</span>
               </button>
               <a class="btn btn-secondary" href="https://github.com/vupham2k7/ray-study-studio-pages" target="_blank" rel="noreferrer">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                 </svg>
                 <span>Star on GitHub</span>
@@ -96,6 +121,7 @@
           <div class="showcase" aria-label="Application screenshots">
             <div class="showcase-bar">
               <div class="showcase-tabs" role="tablist" aria-label="Screenshot views">
+                <span class="tab-indicator" aria-hidden="true"></span>
                 <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-src="assets/screen-home-dark.png" data-alt="Ray Study Studio home workspace in dark mode" data-caption="Home workspace in dark mode with lessons, due flashcards, tasks, and recent documents.">Home (Dark)</button>
                 <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="assets/screen-home-light.png" data-alt="Ray Study Studio home workspace in light mode" data-caption="Home workspace in light mode with calm paper surfaces and a single cobalt accent.">Home (Light)</button>
                 <button class="tab-btn" type="button" role="tab" aria-selected="false" data-src="assets/screen-courses-dark.png" data-alt="Ray Study Studio courses grid in dark mode" data-caption="Courses view organizing local lesson folders by category, topic, and weekly edition.">Courses</button>
@@ -124,7 +150,7 @@
           <div class="grid-2">
             <article class="card">
               <div class="card-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                   <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
                 </svg>
@@ -135,7 +161,7 @@
 
             <article class="card">
               <div class="card-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="2" y="4" width="20" height="16" rx="2" />
                   <path d="M8 10h8M8 14h5" />
                 </svg>
@@ -146,7 +172,7 @@
 
             <article class="card">
               <div class="card-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="16 18 22 12 16 6" />
                   <polyline points="8 6 2 12 8 18" />
                 </svg>
@@ -157,7 +183,7 @@
 
             <article class="card">
               <div class="card-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="4" y="4" width="16" height="16" rx="2" />
                   <rect x="9" y="9" width="6" height="6" />
                   <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
@@ -177,28 +203,28 @@
             <h2 class="section-title">How it works</h2>
             <ol class="steps-list">
               <li class="step-item">
-                <span class="step-num">01</span>
+                <span class="step-num tabular">01</span>
                 <div>
                   <h3 class="step-title">Accept your invite &amp; install</h3>
                   <p class="step-desc">Once approved on the waitlist, install the Windows NSIS package for your current user.</p>
                 </div>
               </li>
               <li class="step-item">
-                <span class="step-num">02</span>
+                <span class="step-num tabular">02</span>
                 <div>
                   <h3 class="step-title">Mount a local folder</h3>
                   <p class="step-desc">Create a workspace or point Courses at any folder containing Markdown notes, PDFs, or sample lessons.</p>
                 </div>
               </li>
               <li class="step-item">
-                <span class="step-num">03</span>
+                <span class="step-num tabular">03</span>
                 <div>
                   <h3 class="step-title">Study, highlight, and test</h3>
                   <p class="step-desc">Use focus mode, split view, embedded mini-apps, and lesson quizzes with progress saved locally.</p>
                 </div>
               </li>
               <li class="step-item">
-                <span class="step-num">04</span>
+                <span class="step-num tabular">04</span>
                 <div>
                   <h3 class="step-title">Review due cards daily</h3>
                   <p class="step-desc">Open SRS Review to drill flashcards across every topic with keyboard ratings from 1 to 4.</p>
@@ -207,32 +233,60 @@
             </ol>
           </div>
 
-          <div class="shortcuts-card">
-            <h3 class="card-title">Keyboard shortcuts</h3>
-            <table class="data-table">
-              <tbody>
-                <tr>
-                  <td>Global search</td>
-                  <td class="align-right"><kbd>Ctrl K</kbd></td>
-                </tr>
-                <tr>
-                  <td>Flip flashcard</td>
-                  <td class="align-right"><kbd>Space</kbd></td>
-                </tr>
-                <tr>
-                  <td>Rate card (Again to Easy)</td>
-                  <td class="align-right"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></td>
-                </tr>
-                <tr>
-                  <td>Previous / next card or quiz</td>
-                  <td class="align-right"><kbd>Left</kbd> <kbd>Right</kbd></td>
-                </tr>
-                <tr>
-                  <td>Check answer or advance</td>
-                  <td class="align-right"><kbd>Enter</kbd></td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="guide-side">
+            <div class="flashcard-demo" aria-label="Interactive flashcard preview">
+              <div class="fc-head">
+                <span class="fc-label">Sample SRS card</span>
+                <span class="fc-hint">Click or press Space</span>
+              </div>
+              <button type="button" class="fc-scene" id="fc-card" aria-pressed="false" aria-label="Flip sample flashcard">
+                <span class="fc-inner">
+                  <span class="fc-face fc-front">
+                    <span class="fc-tag">Databases · BCNF</span>
+                    <span class="fc-q">When is a relation in Boyce-Codd Normal Form?</span>
+                  </span>
+                  <span class="fc-face fc-back">
+                    <span class="fc-tag">Answer</span>
+                    <span class="fc-a">For every non-trivial functional dependency X → Y, X must be a superkey.</span>
+                  </span>
+                </span>
+              </button>
+              <div class="fc-ratings" id="fc-ratings" aria-label="Preview recall rating">
+                <button type="button" class="fc-rate" data-rate="Again · 10m">1 Again</button>
+                <button type="button" class="fc-rate" data-rate="Hard · 1d">2 Hard</button>
+                <button type="button" class="fc-rate" data-rate="Good · 3d">3 Good</button>
+                <button type="button" class="fc-rate" data-rate="Easy · 7d">4 Easy</button>
+              </div>
+              <p class="fc-status" id="fc-status" aria-live="polite">Flip the card to test the review rhythm.</p>
+            </div>
+
+            <div class="shortcuts-card">
+              <h3 class="card-title">Keyboard shortcuts</h3>
+              <table class="data-table">
+                <tbody>
+                  <tr>
+                    <td>Global search</td>
+                    <td class="align-right"><kbd>Ctrl K</kbd></td>
+                  </tr>
+                  <tr>
+                    <td>Flip flashcard</td>
+                    <td class="align-right"><kbd>Space</kbd></td>
+                  </tr>
+                  <tr>
+                    <td>Rate card (Again to Easy)</td>
+                    <td class="align-right"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></td>
+                  </tr>
+                  <tr>
+                    <td>Previous / next card</td>
+                    <td class="align-right"><kbd>Left</kbd> <kbd>Right</kbd></td>
+                  </tr>
+                  <tr>
+                    <td>Check answer or advance</td>
+                    <td class="align-right"><kbd>Enter</kbd></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
@@ -271,7 +325,7 @@
                   <td>Custom Markdown blocks, KaTeX, Mermaid</td>
                 </tr>
                 <tr>
-                  <th scope="row">Storage &amp; runners</th>
+                  <th scope="row">Storage</th>
                   <td>Local filesystem, SQLite, Python</td>
                 </tr>
                 <tr>
@@ -322,11 +376,11 @@
     </footer>
 
     <dialog id="waitlist-dialog" class="waitlist-dialog" aria-labelledby="waitlist-title">
-      <form id="waitlist-form" class="dialog-body" method="dialog">
+      <form id="waitlist-form" class="dialog-body" method="dialog" novalidate>
         <div class="dialog-head">
           <h2 id="waitlist-title" class="dialog-title">Request invite</h2>
           <button id="close-waitlist-btn" class="icon-btn" type="button" aria-label="Close dialog">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
             </svg>
@@ -338,7 +392,7 @@
 
         <div class="field">
           <label for="wl-handle">Name or GitHub handle</label>
-          <input id="wl-handle" name="handle" type="text" placeholder="@username" autocomplete="off" required />
+          <input id="wl-handle" name="handle" type="text" placeholder="@username…" autocomplete="off" required />
         </div>
 
         <div class="field">
@@ -347,7 +401,7 @@
         </div>
 
         <div class="dialog-actions">
-          <button id="copy-waitlist-btn" class="btn btn-secondary" type="button">Copy Request</button>
+          <button id="copy-waitlist-btn" class="btn btn-secondary btn-copy" type="button">Copy Request</button>
           <button id="submit-waitlist-btn" class="btn btn-primary" type="submit">Open on GitHub</button>
         </div>
         <p id="waitlist-status" class="dialog-status" aria-live="polite"></p>
