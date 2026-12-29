@@ -1,31 +1,29 @@
 (() => {
   const root = document.documentElement;
   const themeBtn = document.getElementById("theme-toggle");
-  const iconSun = document.getElementById("icon-sun");
-  const iconMoon = document.getElementById("icon-moon");
-  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const themeMeta = document.getElementById("meta-theme-color");
 
   function applyTheme(theme) {
-    root.setAttribute("data-theme", theme);
     const isLight = theme === "light";
-    if (iconSun) iconSun.hidden = isLight;
-    if (iconMoon) iconMoon.hidden = !isLight;
-    if (themeMeta) themeMeta.setAttribute("content", isLight ? "#fafafa" : "#141415");
+    root.setAttribute("data-theme", theme);
+    root.style.colorScheme = theme;
+    if (themeBtn) {
+      themeBtn.textContent = isLight ? "Dark" : "Light";
+      themeBtn.setAttribute("aria-pressed", String(isLight));
+    }
+    if (themeMeta) {
+      themeMeta.setAttribute("content", isLight ? "#FAF8F4" : "#111110");
+    }
     try {
       localStorage.setItem("ray_landing_theme", theme);
     } catch {}
   }
 
-  let savedTheme = "dark";
-  try {
-    savedTheme = localStorage.getItem("ray_landing_theme") || "dark";
-  } catch {}
-  applyTheme(savedTheme);
+  applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
 
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-      applyTheme(next);
+      applyTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light");
     });
   }
 
@@ -37,10 +35,10 @@
   tabBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       tabBtns.forEach((b) => {
-        b.classList.remove("active");
+        b.classList.remove("is-active");
         b.setAttribute("aria-selected", "false");
       });
-      btn.classList.add("active");
+      btn.classList.add("is-active");
       btn.setAttribute("aria-selected", "true");
       if (img) {
         img.src = btn.dataset.src || img.src;
@@ -52,9 +50,10 @@
     });
   });
 
-  // Invite-only waitlist dialog
+  // Invite-only waitlist dialog (preserved GitHub Issues flow)
   const dialog = document.getElementById("waitlist-dialog");
   const openBtns = [
+    document.getElementById("header-waitlist-btn"),
     document.getElementById("open-waitlist-btn"),
     document.getElementById("story-waitlist-btn"),
   ].filter(Boolean);
@@ -118,6 +117,51 @@
       const url = `https://github.com/vupham2k7/ray-study-studio-pages/issues/new?title=${encodeURIComponent(req.title)}&body=${encodeURIComponent(req.body)}`;
       window.open(url, "_blank", "noopener,noreferrer");
       if (statusEl) statusEl.textContent = "Opened pre-filled request on GitHub Issues.";
+    });
+  }
+
+  // Word reveal
+  function splitWordReveal(el) {
+    if (el.dataset.wordRevealReady === "true") return;
+    const text = el.textContent || "";
+    const parts = text.split(/(\s+)/);
+    let idx = 0;
+    el.textContent = "";
+    el.setAttribute("aria-label", text.trim());
+    parts.forEach((part) => {
+      if (!part.trim()) {
+        el.appendChild(document.createTextNode(part));
+        return;
+      }
+      const s = document.createElement("span");
+      s.className = "word-reveal__word";
+      s.setAttribute("aria-hidden", "true");
+      s.style.setProperty("--word-index", idx++);
+      s.textContent = part;
+      el.appendChild(s);
+    });
+    el.dataset.wordRevealReady = "true";
+    el.classList.add("is-ready");
+  }
+
+  const reveals = Array.from(document.querySelectorAll("[data-word-reveal]"));
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) {
+    reveals.forEach((el) => el.classList.add("is-ready", "is-visible"));
+  } else {
+    const io = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("is-visible");
+          obs.unobserve(e.target);
+        });
+      },
+      { threshold: 0.15 }
+    );
+    reveals.forEach((el) => {
+      splitWordReveal(el);
+      io.observe(el);
     });
   }
 })();
