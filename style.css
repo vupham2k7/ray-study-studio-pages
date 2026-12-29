@@ -246,22 +246,49 @@ textarea {
   color: var(--text);
 }
 
-/* Word reveal */
-html.js .word-reveal[data-word-reveal]:not(.is-ready) {
-  opacity: 0;
+/* Safe instant-visible heading */
+.word-reveal {
+  opacity: 1;
+  visibility: visible;
 }
 
 .word-reveal__word {
   display: inline-block;
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-  transition-delay: calc(var(--word-index) * 0.06s);
-}
-
-.word-reveal.is-visible .word-reveal__word {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+/* Distinct archival serif monograph layout */
+.hero-inner {
+  max-width: 780px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.hero-sub {
+  margin-inline: auto;
+}
+
+.hero-actions {
+  justify-content: center;
+}
+
+.showcase {
+  border-radius: 16px;
+  border: 1px solid var(--line-strong);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  border: none;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-color: var(--surface);
 }
 
 /* Hero */
@@ -396,19 +423,18 @@ html.js .word-reveal[data-word-reveal]:not(.is-ready) {
   letter-spacing: -0.015em;
 }
 
-/* 2x2 grid */
+/* 2x2 grid (distinct rounded archival cards) */
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
+  gap: 20px;
 }
 
 .card {
   padding: 28px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background-color: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background-color: var(--surface);
 }
 
 .card-icon {
